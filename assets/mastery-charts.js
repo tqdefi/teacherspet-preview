@@ -96,7 +96,7 @@
 
       function size(did, scale = 1) {
         const d = decos[did];
-        const height = (mobile ? 46 : W < 500 ? 60 : W < 850 ? 76 : 94) * scale;
+        const height = (mobile ? 76 : W < 500 ? 120 : W < 850 ? 152 : 188) * scale;
         return { w: height * d.width / d.height, h: height };
       }
 
@@ -120,8 +120,12 @@
         pic.dataset.anchorY = ely.toFixed(2);
         const source = document.createElement("source");
         source.type = "image/webp";
-        source.srcset = "../assets/img/mastery/" + d.webp + (d.version || "");
+        source.srcset = "../assets/img/mastery/" + d.webp + (d.version || "") +
+          (d.webp2x ? " 1x, ../assets/img/mastery/" + d.webp2x + (d.version || "") + " 2x" : "");
         const img = document.createElement("img");
+        if (d.png2x) {
+          img.srcset = "../assets/img/mastery/" + d.png + (d.version || "") + " 1x, ../assets/img/mastery/" + d.png2x + (d.version || "") + " 2x";
+        }
         img.src = "../assets/img/mastery/" + d.png + (d.version || "");
         img.alt = "";
         img.width = d.width;
@@ -158,16 +162,6 @@
           });
           stage.append(p.pic);
         }
-        // Redraw vertical bars and labels above the art so sample shapes in the art
-        // do not cover the actual chart data.
-        if (id === "chart-sci") {
-          const front = document.createElementNS(NS, "svg");
-          attrs(front, { class: "chart-foreground", viewBox: "0 0 " + W + " " + H, "aria-hidden": "true", focusable: "false" });
-          svg.querySelectorAll('rect[rx="4"], text').forEach(n => {
-            front.append(n.cloneNode(true));
-          });
-          stage.append(front);
-        }
       }
 
       function background(L, T, R, B) {
@@ -196,7 +190,8 @@
         }));
         const compactEnd = false;
         const L = tw("40%") + 12;
-        const R = W - (compactEnd ? Math.max(tw("G12:"), tw("39%")) : endW) - 12;
+        let R = W - (compactEnd ? Math.max(tw("G12:"), tw("39%")) : endW) - 12;
+        const labelStart = R + 9;
         const ph = mobile ? 245 : wide ? 340 : 290;
         // Reserve only the space the flag needs above its actual high point.
         const readingPeak = Math.max(...series[2].pts.slice(1).map(p => p.v));
@@ -206,7 +201,15 @@
         const x0 = reading ? L : L + 4;
         // Reading's highest point is the first value; inset the series so the flag fits.
         const start = L + 8;
-        const end = reading ? R - 4 : R - 4;
+        if (!reading) {
+          // Keep the larger climber on the final rising segment without covering end labels.
+          const span = years[years.length - 1] - years[0];
+          const frac = ((years[years.length - 2] + years[years.length - 1]) / 2 - years[0]) / span;
+          const rightPart = ds.w * (1 - decos["mailmoji-line-climb"].anchorPx.x / decos["mailmoji-line-climb"].width);
+          const maxEnd = start + (labelStart - 7 - rightPart - start) / frac;
+          if (maxEnd < R - 4) R = Math.floor(maxEnd + 4);
+        }
+        const end = R - 4;
         const X = y => start + (y - years[0]) / (years[years.length - 1] - years[0]) * (end - start);
         const Y = v => B - (v - ymin) / (ymax - ymin) * ph;
 
@@ -255,12 +258,12 @@
         for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + sep);
         ends.forEach(e => {
           const color = e.s.c === BLUE ? DEEP : e.s.c === RED ? DARKRED : PURPLE;
-          if (Math.abs(e.y - Y(e.p.v)) > 3) line(end + 5, Y(e.p.v), R + 5, e.y, { stroke: color, "stroke-opacity": .45, "stroke-dasharray": "none" });
+          if (Math.abs(e.y - Y(e.p.v)) > 3) line(end + 5, Y(e.p.v), labelStart - 4, e.y, { stroke: color, "stroke-opacity": .45, "stroke-dasharray": "none" });
           if (compactEnd) {
             text(R + 8, e.y - 2, "G" + e.s.grade + ":", { anchor: "start", fill: color });
             text(R + 8, e.y + F - 1, e.p.v + "%", { anchor: "start", fill: color });
           } else {
-            text(R + 9, e.y + F * .35, "G" + e.s.grade + ": " + e.p.v + "%", { anchor: "start", fill: color });
+            text(labelStart, e.y + F * .35, "G" + e.s.grade + ": " + e.p.v + "%", { anchor: "start", fill: color });
           }
         });
 
@@ -290,12 +293,15 @@
       else if (id === "chart-stacked") {
         const hp = hatch("hatch-bb");
         const ds = size("monster-bar-peek");
+        // Reserve the space above the bar occupied by the current artwork.
+        const peekAnchor = decos["monster-bar-peek"].anchorPx.y / decos["monster-bar-peek"].height;
+        const peekBelow = Math.max(0, 1 - peekAnchor);
         const narrow = W < 680;
         const labelW = narrow ? 0 : Math.ceil(Math.max(...rows.map(r => tw(r.name + " (" + r.cells[0] + ")"))) + 18);
         const L = narrow ? 12 : labelW;
         const R = W - (narrow ? 18 : 24);
         const pw = R - L;
-        const T = narrow ? 8 : Math.round(ds.h * .56 + 12);
+        const T = narrow ? 8 : Math.round(ds.h * peekAnchor + 12);
         let y = T;
 
         const ticks = pw < 300 ? [0, 50, 100] : [0, 25, 50, 75, 100];
@@ -311,7 +317,7 @@
           if (narrow) {
             text(L, y + F, name, { anchor: "start", fill: INK, weight: "800" });
             y += F + 8;
-            if (i === 0) y += Math.ceil(ds.h * .56 + 4);
+            if (i === 0) y += Math.ceil(ds.h * peekAnchor + 4);
           } else {
             text(L - 12, y + barH / 2 + F * .35, name, { anchor: "end", fill: INK, weight: "800" });
           }
@@ -319,7 +325,7 @@
           const fills = [hp, "#E9DFC9", BLUE];
           let x = L;
           const bars = [];
-          const thisH = i === 0 ? barH + Math.ceil(ds.h * .09) : barH;
+          const thisH = i === 0 ? barH + Math.ceil(ds.h * peekBelow) : barH;
           vals.forEach((v, j) => {
             const w = pw * v / 100;
             bars.push(rect(x, y, w, thisH, fills[j], { rx: j === 1 ? 0 : 3, stroke: j === 1 ? "#4A2A24" : "none", "stroke-opacity": .16 }));
@@ -337,7 +343,7 @@
             decorate("monster-bar-peek", bars[1], "top");
           }
           const overflowLabel = vals.some(v => tw(v + "%") > pw * v / 100 - 4);
-          y += (i === 0 ? barH + Math.ceil(ds.h * .09) : barH) + (overflowLabel ? F + 8 : 0) + (narrow ? 18 : 12);
+          y += (i === 0 ? barH + Math.ceil(ds.h * peekBelow) : barH) + (overflowLabel ? F + 8 : 0) + (narrow ? 18 : 12);
         });
 
         // Percentage axis underneath the bars leaves the top free for the decoration.
@@ -355,10 +361,12 @@
         const showSide = W >= 800;
         const sideW = showSide ? tw("90th pct") + 14 : 18;
         const R = W - sideW;
-        const T = Math.round(ds.h + 12);
         const ph = mobile ? 280 : wide ? 420 : 330;
-        const B = T + ph;
         const ymin = 140, ymax = 285;
+        const milestoneValue = num(rows[1].cells[1]);
+        const hf = decos["mailmoji-monster-highfive"];
+        const T = Math.max(30, Math.ceil(8 + ds.h * hf.anchorPx.y / hf.height - ph * (ymax - milestoneValue) / (ymax - ymin)));
+        const B = T + ph;
         const years = rows.map(r => num(r.name));
         const p10 = rows.map(r => num(r.cells[0]));
         const p90 = rows.map(r => num(r.cells[1]));
@@ -366,7 +374,7 @@
         const end = R - 24;
         const X = y => start + (y - years[0]) / (years[years.length - 1] - years[0]) * (end - start);
         const Y = v => B - (v - ymin) / (ymax - ymin) * ph;
-        background(L, T + ds.h * .15, R, B);
+        background(L, Math.max(4, T - 8), R, B);
         // Keep horizontal grid labels; the upper line has room above it.
         for (const t of [150, 180, 210, 240, 270]) {
           line(L, Y(t), R, Y(t));
@@ -404,7 +412,13 @@
           marker(x, Y(p10[i]), RED, "diamond");
           if (i === highlight) {
             milestone = m;
-            text(x, Y(p90[i]) + F + 11, p90[i], { fill: DEEP });
+            text(x, Y(p90[i]) + F + 11 + Math.ceil(ds.h * (1 - hf.anchorPx.y / hf.height)), p90[i], { fill: DEEP });
+          } else if (i === 0) {
+            // The 2013 label sits just inside the plot, below the first point,
+            // clear of the nearby 270 axis tick.
+            text(x + 10, Y(p90[i]) + F + 11, p90[i], { anchor: "start", fill: DEEP });
+          } else if (i === 2 && W < 325) {
+            text(x + 8, Y(p90[i]) + F + 11, p90[i], { anchor: "start", fill: DEEP });
           } else {
             text(x, Y(p90[i]) - 11, p90[i], { fill: DEEP });
           }
@@ -440,7 +454,7 @@
             text(L - 7, Y(t) + F * .35, t + "%", { anchor: "end", axis: true });
           });
           const chompSize = size("monster-bar-chomp", mobile ? .8 : .85);
-          const innerL = panel === 0 ? L + chompSize.w * .64 : L;
+          const innerL = panel === 0 ? L + chompSize.w + 10 : L;
           const gw = (R - innerL) / subset.length;
           let pushBar = null, chompBar = null;
           subset.forEach(({ r, i }, k) => {
@@ -469,8 +483,13 @@
           });
           if (panel === 0) {
             decorate("mailmoji-bar-push", pushBar, "bottom");
-            // Chomp sits against the lower-left corner of the 2024 Below Basic bar.
-            decorate("monster-bar-chomp", chompBar, [0, 1], mobile ? .8 : .85);
+            // Keep the crayon-box character beside the first bar, with a clear gap.
+            const cd = decos["monster-bar-chomp"];
+            const clearedLeft = 1 - cd.anchorPx.x / cd.width;
+            const cb = chompBar.getBBox();
+            const gapPx = 6;
+            decorate("monster-bar-chomp", chompBar,
+              [-(chompSize.w * clearedLeft + gapPx) / cb.width, 1], mobile ? .8 : .85);
           }
           top = B + 10 + pushBottom(panel) + F * 2 + 24;
         }
@@ -498,13 +517,13 @@
 
         if (W >= 490) {
           const L = tw("50%") + 12, R = W - 8;
-          const T = Math.round(gs.h * .65 + 12);
-          const ph = W >= 850 ? 340 : 280;
+          const ph = W >= 850 ? 420 : 340;
+          const T = Math.max(8, Math.ceil(gs.h * decos["monster-grid-tangle"].anchorPx.y / decos["monster-grid-tangle"].height + 8));
           const B = T + ph;
-          const Y = v => B - v / 50 * ph;
+          const Y = v => B - v / 60 * ph;
           background(L, T, R, B);
           const grid = {};
-          [0, 10, 20, 30, 40, 50].forEach(t => {
+          [0, 10, 20, 30, 40, 50, 60].forEach(t => {
             grid[t] = line(L, Y(t), R, Y(t));
             text(L - 7, Y(t) + F * .35, t + "%", { anchor: "end", axis: true });
           });
@@ -523,7 +542,7 @@
           });
           // Add a vertical gridline for the tangle at an open intersection above the bars.
           const gx = L + gw;
-          const gy = Y(50);
+          const gy = Y(60);
           line(gx, T, gx, B, { "stroke-opacity": .14 });
           const intersection = el("circle", { cx: gx, cy: gy, r: .01, fill: "none" });
           decorate("monster-grid-tangle", intersection, [0, 1], .9);
@@ -560,25 +579,45 @@
             text(L + (R - L) * t / 50, y + F, t + "%", { axis: true });
           });
 
-          // Place the tangle in the open area beside the two shorter history bars.
-          const gx = R - gs.w * .5 - 2;
-          const gy = historyEnd;
-          line(L + (R-L)*.5, gy, R, gy, { "stroke-opacity": .2 });
-          // Use an actual percentage gridline as the vertical anchor.
-          const candidates = ticks.filter(t => {
-            const xx=L+(R-L)*t/50;
-            return xx-gs.w/2 >= L+(R-L)*.18+tw("18%")+12 && xx+gs.w/2 <= W-2;
+          // Find an open grid intersection on the right side of the horizontal chart.
+          const obstacles = [...svg.querySelectorAll("text, rect")].filter(n => n !== gridLayer).map(n => n.getBBox());
+          const d = decos["monster-grid-tangle"];
+          const ax = d.anchorPx.x / d.width, ay = d.anchorPx.y / d.height;
+          const rowStep = bh + 6;
+          const ys = [];
+          svg.querySelectorAll("rect").forEach(n => {
+            const bb = n.getBBox();
+            ys.push(bb.y - 3, bb.y + bb.height + 3);
           });
-          const chosen = candidates.length ? candidates[candidates.length-1] : null;
-          if (chosen !== null) {
-            const xx=L+(R-L)*chosen/50;
-            const intersection=el("circle",{cx:xx,cy:gy,r:.01,fill:"none"});
-            decorate("monster-grid-tangle", intersection, [0,1], .9);
-          } else {
-            const xx=Math.min(W-gs.w/2-3,gx);
-            el("line",{x1:xx,y1:historyStart,x2:xx,y2:historyEnd+gs.h*.5,stroke:"#4A2A24","stroke-opacity":.2,"stroke-dasharray":"3 3"},gridLayer);
-            const intersection=el("circle",{cx:xx,cy:gy,r:.01,fill:"none"});
-            decorate("monster-grid-tangle", intersection, [0,1], .9);
+          let fit = null;
+          for (const sc of [.9, .8, .7, .6, .5]) {
+            const ss = size("monster-grid-tangle", sc);
+            const xs = ticks.map(t => L + (R - L) * t / 50)
+              .concat([W - ss.w * (1 - ax) - 3])
+              .filter(x => x > L && x + ss.w * (1 - ax) <= W - 1)
+              .sort((m, n) => n - m);
+            for (const yy of ys) {
+              for (const xx of xs) {
+                const box = { x: xx - ss.w * ax, y: yy - ss.h * ay, width: ss.w, height: ss.h };
+                if (box.x < L || box.y < 2 || box.y + box.height > axisBottom) continue;
+                const hit = obstacles.some(o =>
+                  box.x < o.x + o.width + 4 && box.x + box.width + 4 > o.x &&
+                  box.y < o.y + o.height + 4 && box.y + box.height + 4 > o.y);
+                if (!hit) { fit = { xx, yy, sc }; break; }
+              }
+              if (fit) break;
+            }
+            if (fit) break;
+          }
+          if (fit) {
+            const box = size("monster-grid-tangle", fit.sc);
+            line(Math.max(L, fit.xx - box.w * .5), fit.yy, W - 2, fit.yy, { "stroke-opacity": .2 });
+            const existing = ticks.some(t => Math.abs(L + (R - L) * t / 50 - fit.xx) < .1);
+            if (!existing) {
+              el("line", { x1: fit.xx, y1: historyStart, x2: fit.xx, y2: axisBottom, stroke: "#4A2A24", "stroke-opacity": .12, "stroke-dasharray": "3 3" }, gridLayer);
+            }
+            const intersection = el("circle", { cx: fit.xx, cy: fit.yy, r: .01, fill: "none" });
+            decorate("monster-grid-tangle", intersection, [0, 1], fit.sc);
           }
           H = y + F + 10;
         }
@@ -599,5 +638,21 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { last = ""; schedule(); });
   }
 
-  document.querySelectorAll("figure.chart-card").forEach(init);
+  function startCharts() {
+    document.querySelectorAll("figure.chart-card").forEach(init);
+  }
+  fetch("../assets/img/mastery/decorations.json", { cache: "no-cache" })
+    .then(response => {
+      if (!response.ok) throw new Error("Decoration metadata unavailable");
+      return response.json();
+    })
+    .then(data => {
+      (data.decorations || []).forEach(d => {
+        if (decos[d.id]) decos[d.id] = Object.assign({}, decos[d.id], d, {
+          version: d.version || decos[d.id].version || ""
+        });
+      });
+    })
+    .catch(() => {})
+    .finally(startCharts);
 })();
