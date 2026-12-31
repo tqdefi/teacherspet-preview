@@ -3945,3 +3945,60 @@ button.subject-tile:hover {
   gap: 10px;
   line-height: 1.55;
 }
+
+/* Anchored chart decorations and responsive chart layout */
+.chart-stage {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+.chart-stage > svg.mastery-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-stage > .chart-deco--anchored {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.chart-stage > .chart-deco--anchored img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.chart-legend { font-size: .85rem; }
+.chart-card__sub { font-size: .9rem; }
+@media (max-width: 639px) {
+  body[data-page="mastery"] .chart-card { padding: 12px; }
+  body[data-page="mastery"] #the-data > .container,
+  body[data-page="mastery"] [aria-labelledby="sci-soc-heading"] > .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Keep the peeking monster above its bar without covering the bar's value. */
+.chart-deco[data-decoration="monster-bar-peek"] {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 52.4%, 83% 52.4%, 83% 52.8%,
+    68% 52.8%, 68% 60%, 26% 60%, 26% 52.8%,
+    22% 52.8%, 22% 52.4%, 0 52.4%
+  );
+}
+.chart-deco[data-decoration="mailmoji-monster-highfive"] {
+  clip-path: inset(0 0 15% 0);
+}
+.chart-stage > .chart-foreground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
