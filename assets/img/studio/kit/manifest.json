@@ -1,0 +1,1043 @@
+{
+  "version": "3.0.0",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "none_handling": "null_file",
+  "registration_spec": {
+    "canvas": {
+      "width": 1024,
+      "height": 1024
+    },
+    "body_top_y": 262,
+    "body_left_x": 274,
+    "body_right_x": 750,
+    "dome_center": {
+      "x": 512,
+      "y": 436
+    },
+    "dome_top_y": 294,
+    "dome_left_x": 314,
+    "dome_right_x": 710,
+    "head_top_y": 262,
+    "head_width": 396,
+    "opening_side_y": 552,
+    "collar_line_y": 552,
+    "v_flap_apex": {
+      "x": 512,
+      "y": 630
+    },
+    "eye_line_y": 436,
+    "eye_left": {
+      "x": 440,
+      "y": 436
+    },
+    "eye_right": {
+      "x": 584,
+      "y": 436
+    },
+    "brow_y": 376,
+    "mouth_center": {
+      "x": 512,
+      "y": 496
+    },
+    "mouth_bottom_y": 530,
+    "ear_left": {
+      "x": 296,
+      "y": 436
+    },
+    "ear_right": {
+      "x": 728,
+      "y": 436
+    },
+    "hand_anchor": {
+      "x": 804,
+      "y": 566
+    },
+    "badge_spot": {
+      "x": 652,
+      "y": 726
+    },
+    "outfit_top_min_y": 540
+  },
+  "draw_order": [
+    "outfit_back",
+    "body",
+    "dome",
+    "hair",
+    "outfit",
+    "hearing",
+    "eyes",
+    "brows",
+    "mouth",
+    "glasses",
+    "headwear",
+    "prop",
+    "badge"
+  ],
+  "body_styles": [
+    {
+      "id": "chibi",
+      "label": "Chibi (K\u20135)",
+      "description": "Rounder, chunkier K\u20135 envelope mascot"
+    },
+    {
+      "id": "sleek",
+      "label": "Sleek (6\u20138)",
+      "description": "Slightly taller, streamlined 6\u20138 envelope mascot"
+    },
+    {
+      "id": "crest",
+      "label": "Crest (9\u201312)",
+      "description": "Most refined 9\u201312 envelope mascot with subtle crest emblem"
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "id": "style-base",
+      "title": "Style & Base",
+      "layers": [
+        "body",
+        "dome"
+      ]
+    },
+    {
+      "step": 2,
+      "id": "face-expressions",
+      "title": "Face & Expressions",
+      "layers": [
+        "eyes",
+        "brows",
+        "mouth",
+        "glasses",
+        "hearing"
+      ]
+    },
+    {
+      "step": 3,
+      "id": "hair-headwear",
+      "title": "Hair, Headwear & Inclusive Traits",
+      "layers": [
+        "hair",
+        "headwear"
+      ]
+    },
+    {
+      "step": 4,
+      "id": "outfits-props",
+      "title": "Outfits & Props",
+      "layers": [
+        "outfit",
+        "prop"
+      ]
+    },
+    {
+      "step": 5,
+      "id": "pin-goal",
+      "title": "Pin 1 Goal / Quick Crest",
+      "layers": [
+        "badge"
+      ]
+    }
+  ],
+  "layers": {
+    "body": {
+      "id": "body",
+      "label": "Envelope Color",
+      "step": 1,
+      "required": true,
+      "default": "sky",
+      "style_dependent": true,
+      "options": [
+        {
+          "id": "sky",
+          "label": "Sky Blue",
+          "swatch": "#8BC6FC",
+          "thumb": "body/thumbs/chibi-sky.png",
+          "variants": {
+            "chibi": {
+              "png": "body/chibi-sky.png",
+              "webp": "body/chibi-sky.webp",
+              "thumb": "body/thumbs/chibi-sky.png"
+            },
+            "sleek": {
+              "png": "body/sleek-sky.png",
+              "webp": "body/sleek-sky.webp",
+              "thumb": "body/thumbs/sleek-sky.png"
+            },
+            "crest": {
+              "png": "body/crest-sky.png",
+              "webp": "body/crest-sky.webp",
+              "thumb": "body/thumbs/crest-sky.png"
+            }
+          }
+        },
+        {
+          "id": "coral",
+          "label": "Coral",
+          "swatch": "#FF9A8B",
+          "thumb": "body/thumbs/chibi-coral.png",
+          "variants": {
+            "chibi": {
+              "png": "body/chibi-coral.png",
+              "webp": "body/chibi-coral.webp",
+              "thumb": "body/thumbs/chibi-coral.png"
+            },
+            "sleek": {
+              "png": "body/sleek-coral.png",
+              "webp": "body/sleek-coral.webp",
+              "thumb": "body/thumbs/sleek-coral.png"
+            },
+            "crest": {
+              "png": "body/crest-coral.png",
+              "webp": "body/crest-coral.webp",
+              "thumb": "body/thumbs/crest-coral.png"
+            }
+          }
+        },
+        {
+          "id": "mint",
+          "label": "Mint",
+          "swatch": "#89E2C4",
+          "thumb": "body/thumbs/chibi-mint.png",
+          "variants": {
+            "chibi": {
+              "png": "body/chibi-mint.png",
+              "webp": "body/chibi-mint.webp",
+              "thumb": "body/thumbs/chibi-mint.png"
+            },
+            "sleek": {
+              "png": "body/sleek-mint.png",
+              "webp": "body/sleek-mint.webp",
+              "thumb": "body/thumbs/sleek-mint.png"
+            },
+            "crest": {
+              "png": "body/crest-mint.png",
+              "webp": "body/crest-mint.webp",
+              "thumb": "body/thumbs/crest-mint.png"
+            }
+          }
+        },
+        {
+          "id": "gold",
+          "label": "Sunny Gold",
+          "swatch": "#FFD972",
+          "thumb": "body/thumbs/chibi-gold.png",
+          "variants": {
+            "chibi": {
+              "png": "body/chibi-gold.png",
+              "webp": "body/chibi-gold.webp",
+              "thumb": "body/thumbs/chibi-gold.png"
+            },
+            "sleek": {
+              "png": "body/sleek-gold.png",
+              "webp": "body/sleek-gold.webp",
+              "thumb": "body/thumbs/sleek-gold.png"
+            },
+            "crest": {
+              "png": "body/crest-gold.png",
+              "webp": "body/crest-gold.webp",
+              "thumb": "body/thumbs/crest-gold.png"
+            }
+          }
+        },
+        {
+          "id": "lavender",
+          "label": "Lavender",
+          "swatch": "#C6A8F5",
+          "thumb": "body/thumbs/chibi-lavender.png",
+          "variants": {
+            "chibi": {
+              "png": "body/chibi-lavender.png",
+              "webp": "body/chibi-lavender.webp",
+              "thumb": "body/thumbs/chibi-lavender.png"
+            },
+            "sleek": {
+              "png": "body/sleek-lavender.png",
+              "webp": "body/sleek-lavender.webp",
+              "thumb": "body/thumbs/sleek-lavender.png"
+            },
+            "crest": {
+              "png": "body/crest-lavender.png",
+              "webp": "body/crest-lavender.webp",
+              "thumb": "body/thumbs/crest-lavender.png"
+            }
+          }
+        },
+        {
+          "id": "cream",
+          "label": "Classic Cream",
+          "swatch": "#F6E7CB",
+          "thumb": "body/thumbs/chibi-cream.png",
+          "variants": {
+            "chibi": {
+              "png": "body/chibi-cream.png",
+              "webp": "body/chibi-cream.webp",
+              "thumb": "body/thumbs/chibi-cream.png"
+            },
+            "sleek": {
+              "png": "body/sleek-cream.png",
+              "webp": "body/sleek-cream.webp",
+              "thumb": "body/thumbs/sleek-cream.png"
+            },
+            "crest": {
+              "png": "body/crest-cream.png",
+              "webp": "body/crest-cream.webp",
+              "thumb": "body/thumbs/crest-cream.png"
+            }
+          }
+        }
+      ]
+    },
+    "dome": {
+      "id": "dome",
+      "label": "Face Tone",
+      "step": 1,
+      "required": true,
+      "default": "classic-cream",
+      "options": [
+        {
+          "id": "classic-cream",
+          "label": "Classic Cream",
+          "swatch": "#FFF3DC",
+          "file": {
+            "png": "dome/classic-cream.png",
+            "webp": "dome/classic-cream.webp"
+          },
+          "thumb": "dome/thumbs/classic-cream.png"
+        },
+        {
+          "id": "tone-1",
+          "label": "Warm Ivory",
+          "swatch": "#F9E1C8",
+          "file": {
+            "png": "dome/tone-1.png",
+            "webp": "dome/tone-1.webp"
+          },
+          "thumb": "dome/thumbs/tone-1.png"
+        },
+        {
+          "id": "tone-2",
+          "label": "Golden Peach",
+          "swatch": "#EFC9A0",
+          "file": {
+            "png": "dome/tone-2.png",
+            "webp": "dome/tone-2.webp"
+          },
+          "thumb": "dome/thumbs/tone-2.png"
+        },
+        {
+          "id": "tone-3",
+          "label": "Warm Honey",
+          "swatch": "#D9A574",
+          "file": {
+            "png": "dome/tone-3.png",
+            "webp": "dome/tone-3.webp"
+          },
+          "thumb": "dome/thumbs/tone-3.png"
+        },
+        {
+          "id": "tone-4",
+          "label": "Caramel",
+          "swatch": "#B97D4B",
+          "file": {
+            "png": "dome/tone-4.png",
+            "webp": "dome/tone-4.webp"
+          },
+          "thumb": "dome/thumbs/tone-4.png"
+        },
+        {
+          "id": "tone-5",
+          "label": "Rich Chestnut",
+          "swatch": "#8D5A35",
+          "file": {
+            "png": "dome/tone-5.png",
+            "webp": "dome/tone-5.webp"
+          },
+          "thumb": "dome/thumbs/tone-5.png"
+        },
+        {
+          "id": "tone-6",
+          "label": "Deep Espresso",
+          "swatch": "#5E3A22",
+          "file": {
+            "png": "dome/tone-6.png",
+            "webp": "dome/tone-6.webp"
+          },
+          "thumb": "dome/thumbs/tone-6.png"
+        }
+      ]
+    },
+    "eyes": {
+      "id": "eyes",
+      "label": "Eyes",
+      "step": 2,
+      "required": true,
+      "default": "sparkle",
+      "options": [
+        {
+          "id": "sparkle",
+          "label": "Big Sparkle",
+          "file": {
+            "png": "eyes/sparkle.png",
+            "webp": "eyes/sparkle.webp"
+          },
+          "thumb": "eyes/thumbs/sparkle.png"
+        },
+        {
+          "id": "dots",
+          "label": "Round Dots",
+          "file": {
+            "png": "eyes/dots.png",
+            "webp": "eyes/dots.webp"
+          },
+          "thumb": "eyes/thumbs/dots.png"
+        },
+        {
+          "id": "happy-arcs",
+          "label": "Happy Closed",
+          "file": {
+            "png": "eyes/happy-arcs.png",
+            "webp": "eyes/happy-arcs.webp"
+          },
+          "thumb": "eyes/thumbs/happy-arcs.png"
+        },
+        {
+          "id": "wink",
+          "label": "Wink",
+          "file": {
+            "png": "eyes/wink.png",
+            "webp": "eyes/wink.webp"
+          },
+          "thumb": "eyes/thumbs/wink.png"
+        },
+        {
+          "id": "starry",
+          "label": "Starry Eyes",
+          "file": {
+            "png": "eyes/starry.png",
+            "webp": "eyes/starry.webp"
+          },
+          "thumb": "eyes/thumbs/starry.png"
+        }
+      ]
+    },
+    "brows": {
+      "id": "brows",
+      "label": "Eyebrows",
+      "step": 2,
+      "required": true,
+      "default": "soft-arch",
+      "options": [
+        {
+          "id": "soft-arch",
+          "label": "Soft Arch",
+          "file": {
+            "png": "brows/soft-arch.png",
+            "webp": "brows/soft-arch.webp"
+          },
+          "thumb": "brows/thumbs/soft-arch.png"
+        },
+        {
+          "id": "flat",
+          "label": "Calm Flat",
+          "file": {
+            "png": "brows/flat.png",
+            "webp": "brows/flat.webp"
+          },
+          "thumb": "brows/thumbs/flat.png"
+        },
+        {
+          "id": "raised",
+          "label": "Excited Raised",
+          "file": {
+            "png": "brows/raised.png",
+            "webp": "brows/raised.webp"
+          },
+          "thumb": "brows/thumbs/raised.png"
+        },
+        {
+          "id": "determined",
+          "label": "Determined",
+          "file": {
+            "png": "brows/determined.png",
+            "webp": "brows/determined.webp"
+          },
+          "thumb": "brows/thumbs/determined.png"
+        }
+      ]
+    },
+    "mouth": {
+      "id": "mouth",
+      "label": "Smile",
+      "step": 2,
+      "required": true,
+      "default": "open-smile",
+      "options": [
+        {
+          "id": "open-smile",
+          "label": "Open Smile",
+          "file": {
+            "png": "mouth/open-smile.png",
+            "webp": "mouth/open-smile.webp"
+          },
+          "thumb": "mouth/thumbs/open-smile.png"
+        },
+        {
+          "id": "small-smile",
+          "label": "Gentle Smile",
+          "file": {
+            "png": "mouth/small-smile.png",
+            "webp": "mouth/small-smile.webp"
+          },
+          "thumb": "mouth/thumbs/small-smile.png"
+        },
+        {
+          "id": "big-grin",
+          "label": "Big Grin",
+          "file": {
+            "png": "mouth/big-grin.png",
+            "webp": "mouth/big-grin.webp"
+          },
+          "thumb": "mouth/thumbs/big-grin.png"
+        },
+        {
+          "id": "surprised-o",
+          "label": "Surprised O",
+          "file": {
+            "png": "mouth/surprised-o.png",
+            "webp": "mouth/surprised-o.webp"
+          },
+          "thumb": "mouth/thumbs/surprised-o.png"
+        },
+        {
+          "id": "tongue-out",
+          "label": "Silly Tongue",
+          "file": {
+            "png": "mouth/tongue-out.png",
+            "webp": "mouth/tongue-out.webp"
+          },
+          "thumb": "mouth/thumbs/tongue-out.png"
+        }
+      ]
+    },
+    "glasses": {
+      "id": "glasses",
+      "label": "Glasses",
+      "step": 2,
+      "required": false,
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null
+        },
+        {
+          "id": "round",
+          "label": "Round",
+          "file": {
+            "png": "glasses/round.png",
+            "webp": "glasses/round.webp"
+          },
+          "thumb": "glasses/thumbs/round.png"
+        },
+        {
+          "id": "square",
+          "label": "Square",
+          "file": {
+            "png": "glasses/square.png",
+            "webp": "glasses/square.webp"
+          },
+          "thumb": "glasses/thumbs/square.png"
+        },
+        {
+          "id": "smart",
+          "label": "Smart Glasses",
+          "file": {
+            "png": "glasses/smart.png",
+            "webp": "glasses/smart.webp"
+          },
+          "thumb": "glasses/thumbs/smart.png"
+        },
+        {
+          "id": "star-sunnies",
+          "label": "Star Sunnies",
+          "file": {
+            "png": "glasses/star-sunnies.png",
+            "webp": "glasses/star-sunnies.webp"
+          },
+          "thumb": "glasses/thumbs/star-sunnies.png"
+        }
+      ]
+    },
+    "hearing": {
+      "id": "hearing",
+      "label": "Hearing Gear",
+      "step": 2,
+      "required": false,
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null
+        },
+        {
+          "id": "hearing-aid",
+          "label": "Hearing Aid",
+          "file": {
+            "png": "hearing/hearing-aid.png",
+            "webp": "hearing/hearing-aid.webp"
+          },
+          "thumb": "hearing/thumbs/hearing-aid.png"
+        },
+        {
+          "id": "cochlear",
+          "label": "Cochlear Implant",
+          "file": {
+            "png": "hearing/cochlear.png",
+            "webp": "hearing/cochlear.webp"
+          },
+          "thumb": "hearing/thumbs/cochlear.png"
+        }
+      ]
+    },
+    "hair": {
+      "id": "hair",
+      "label": "Hair",
+      "step": 3,
+      "required": false,
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null
+        },
+        {
+          "id": "coily-puff",
+          "label": "Coily Puff",
+          "file": {
+            "png": "hair/coily-puff.png",
+            "webp": "hair/coily-puff.webp"
+          },
+          "thumb": "hair/thumbs/coily-puff.png"
+        },
+        {
+          "id": "wavy-bob",
+          "label": "Wavy Bob",
+          "file": {
+            "png": "hair/wavy-bob.png",
+            "webp": "hair/wavy-bob.webp"
+          },
+          "thumb": "hair/thumbs/wavy-bob.png"
+        },
+        {
+          "id": "spiky-tuft",
+          "label": "Spiky Tuft",
+          "file": {
+            "png": "hair/spiky-tuft.png",
+            "webp": "hair/spiky-tuft.webp"
+          },
+          "thumb": "hair/thumbs/spiky-tuft.png"
+        },
+        {
+          "id": "curly-crop",
+          "label": "Curly Crop",
+          "file": {
+            "png": "hair/curly-crop.png",
+            "webp": "hair/curly-crop.webp"
+          },
+          "thumb": "hair/thumbs/curly-crop.png"
+        },
+        {
+          "id": "braided-puffs",
+          "label": "Braided Puffs",
+          "file": {
+            "png": "hair/braided-puffs.png",
+            "webp": "hair/braided-puffs.webp"
+          },
+          "thumb": "hair/thumbs/braided-puffs.png"
+        },
+        {
+          "id": "side-swept",
+          "label": "Side-Swept",
+          "file": {
+            "png": "hair/side-swept.png",
+            "webp": "hair/side-swept.webp"
+          },
+          "thumb": "hair/thumbs/side-swept.png"
+        }
+      ]
+    },
+    "headwear": {
+      "id": "headwear",
+      "label": "Headwear",
+      "step": 3,
+      "required": false,
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null,
+          "hides_hair": false
+        },
+        {
+          "id": "grad-cap",
+          "label": "Grad Cap",
+          "file": {
+            "png": "headwear/grad-cap.png",
+            "webp": "headwear/grad-cap.webp"
+          },
+          "thumb": "headwear/thumbs/grad-cap.png",
+          "hides_hair": true
+        },
+        {
+          "id": "beanie",
+          "label": "Beanie",
+          "file": {
+            "png": "headwear/beanie.png",
+            "webp": "headwear/beanie.webp"
+          },
+          "thumb": "headwear/thumbs/beanie.png",
+          "hides_hair": true
+        },
+        {
+          "id": "hijab",
+          "label": "Hijab",
+          "file": {
+            "png": "headwear/hijab.png",
+            "webp": "headwear/hijab.webp"
+          },
+          "thumb": "headwear/thumbs/hijab.png",
+          "hides_hair": true
+        },
+        {
+          "id": "turban",
+          "label": "Turban / Patka",
+          "file": {
+            "png": "headwear/turban.png",
+            "webp": "headwear/turban.webp"
+          },
+          "thumb": "headwear/thumbs/turban.png",
+          "hides_hair": true
+        },
+        {
+          "id": "kufi",
+          "label": "Kufi",
+          "file": {
+            "png": "headwear/kufi.png",
+            "webp": "headwear/kufi.webp"
+          },
+          "thumb": "headwear/thumbs/kufi.png",
+          "hides_hair": true
+        },
+        {
+          "id": "headband",
+          "label": "Headband",
+          "file": {
+            "png": "headwear/headband.png",
+            "webp": "headwear/headband.webp"
+          },
+          "thumb": "headwear/thumbs/headband.png",
+          "hides_hair": false
+        },
+        {
+          "id": "explorer-hat",
+          "label": "Explorer Hat",
+          "file": {
+            "png": "headwear/explorer-hat.png",
+            "webp": "headwear/explorer-hat.webp"
+          },
+          "thumb": "headwear/thumbs/explorer-hat.png",
+          "hides_hair": true
+        },
+        {
+          "id": "beret",
+          "label": "Beret",
+          "file": {
+            "png": "headwear/beret.png",
+            "webp": "headwear/beret.webp"
+          },
+          "thumb": "headwear/thumbs/beret.png",
+          "hides_hair": true
+        }
+      ]
+    },
+    "outfit": {
+      "id": "outfit",
+      "label": "Collar & Outfit",
+      "step": 4,
+      "required": false,
+      "default": "bow-tie",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null
+        },
+        {
+          "id": "scarf",
+          "label": "Cozy Scarf",
+          "thumb": "outfit/thumbs/scarf-crest.png",
+          "variants": {
+            "chibi": {
+              "png": "outfit/scarf-chibi.png",
+              "webp": "outfit/scarf-chibi.webp",
+              "thumb": "outfit/thumbs/scarf-chibi.png"
+            },
+            "sleek": {
+              "png": "outfit/scarf-sleek.png",
+              "webp": "outfit/scarf-sleek.webp",
+              "thumb": "outfit/thumbs/scarf-sleek.png"
+            },
+            "crest": {
+              "png": "outfit/scarf-crest.png",
+              "webp": "outfit/scarf-crest.webp",
+              "thumb": "outfit/thumbs/scarf-crest.png"
+            }
+          },
+          "back_variants": {
+            "chibi": {
+              "png": "outfit_back/scarf-chibi.png",
+              "webp": "outfit_back/scarf-chibi.webp"
+            },
+            "sleek": {
+              "png": "outfit_back/scarf-sleek.png",
+              "webp": "outfit_back/scarf-sleek.webp"
+            },
+            "crest": {
+              "png": "outfit_back/scarf-crest.png",
+              "webp": "outfit_back/scarf-crest.webp"
+            }
+          }
+        },
+        {
+          "id": "bow-tie",
+          "label": "Classic Bow Tie",
+          "file": {
+            "png": "outfit/bow-tie.png",
+            "webp": "outfit/bow-tie.webp"
+          },
+          "thumb": "outfit/thumbs/bow-tie.png"
+        },
+        {
+          "id": "varsity-jacket",
+          "label": "Varsity Jacket",
+          "thumb": "outfit/thumbs/varsity-jacket-crest.png",
+          "variants": {
+            "chibi": {
+              "png": "outfit/varsity-jacket-chibi.png",
+              "webp": "outfit/varsity-jacket-chibi.webp",
+              "thumb": "outfit/thumbs/varsity-jacket-chibi.png"
+            },
+            "sleek": {
+              "png": "outfit/varsity-jacket-sleek.png",
+              "webp": "outfit/varsity-jacket-sleek.webp",
+              "thumb": "outfit/thumbs/varsity-jacket-sleek.png"
+            },
+            "crest": {
+              "png": "outfit/varsity-jacket-crest.png",
+              "webp": "outfit/varsity-jacket-crest.webp",
+              "thumb": "outfit/thumbs/varsity-jacket-crest.png"
+            }
+          }
+        },
+        {
+          "id": "sweater-vest",
+          "label": "Sweater Vest",
+          "thumb": "outfit/thumbs/sweater-vest-crest.png",
+          "variants": {
+            "chibi": {
+              "png": "outfit/sweater-vest-chibi.png",
+              "webp": "outfit/sweater-vest-chibi.webp",
+              "thumb": "outfit/thumbs/sweater-vest-chibi.png"
+            },
+            "sleek": {
+              "png": "outfit/sweater-vest-sleek.png",
+              "webp": "outfit/sweater-vest-sleek.webp",
+              "thumb": "outfit/thumbs/sweater-vest-sleek.png"
+            },
+            "crest": {
+              "png": "outfit/sweater-vest-crest.png",
+              "webp": "outfit/sweater-vest-crest.webp",
+              "thumb": "outfit/thumbs/sweater-vest-crest.png"
+            }
+          }
+        },
+        {
+          "id": "cape",
+          "label": "Hero Cape",
+          "file": {
+            "png": "outfit/cape.png",
+            "webp": "outfit/cape.webp"
+          },
+          "thumb": "outfit/thumbs/cape.png",
+          "back_variants": {
+            "chibi": {
+              "png": "outfit_back/cape-chibi.png",
+              "webp": "outfit_back/cape-chibi.webp"
+            },
+            "sleek": {
+              "png": "outfit_back/cape-sleek.png",
+              "webp": "outfit_back/cape-sleek.webp"
+            },
+            "crest": {
+              "png": "outfit_back/cape-crest.png",
+              "webp": "outfit_back/cape-crest.webp"
+            }
+          }
+        }
+      ]
+    },
+    "prop": {
+      "id": "prop",
+      "label": "Prop",
+      "step": 4,
+      "required": false,
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null
+        },
+        {
+          "id": "book",
+          "label": "Open Book",
+          "file": {
+            "png": "prop/book.png",
+            "webp": "prop/book.webp"
+          },
+          "thumb": "prop/thumbs/book.png"
+        },
+        {
+          "id": "pencil",
+          "label": "Pencil",
+          "file": {
+            "png": "prop/pencil.png",
+            "webp": "prop/pencil.webp"
+          },
+          "thumb": "prop/thumbs/pencil.png"
+        },
+        {
+          "id": "paintbrush",
+          "label": "Paintbrush",
+          "file": {
+            "png": "prop/paintbrush.png",
+            "webp": "prop/paintbrush.webp"
+          },
+          "thumb": "prop/thumbs/paintbrush.png"
+        },
+        {
+          "id": "flask",
+          "label": "Science Flask",
+          "file": {
+            "png": "prop/flask.png",
+            "webp": "prop/flask.webp"
+          },
+          "thumb": "prop/thumbs/flask.png"
+        },
+        {
+          "id": "ball",
+          "label": "Sports Ball",
+          "file": {
+            "png": "prop/ball.png",
+            "webp": "prop/ball.webp"
+          },
+          "thumb": "prop/thumbs/ball.png"
+        },
+        {
+          "id": "ukulele",
+          "label": "Ukulele",
+          "file": {
+            "png": "prop/ukulele.png",
+            "webp": "prop/ukulele.webp"
+          },
+          "thumb": "prop/thumbs/ukulele.png"
+        }
+      ]
+    },
+    "badge": {
+      "id": "badge",
+      "label": "Goal Badge",
+      "step": 5,
+      "required": false,
+      "default": "none",
+      "options": [
+        {
+          "id": "none",
+          "label": "None",
+          "file": null,
+          "thumb": null
+        },
+        {
+          "id": "reading",
+          "label": "Reading",
+          "file": {
+            "png": "badge/reading.png",
+            "webp": "badge/reading.webp"
+          },
+          "thumb": "badge/thumbs/reading.png"
+        },
+        {
+          "id": "math",
+          "label": "Math",
+          "file": {
+            "png": "badge/math.png",
+            "webp": "badge/math.webp"
+          },
+          "thumb": "badge/thumbs/math.png"
+        },
+        {
+          "id": "kindness",
+          "label": "Kindness",
+          "file": {
+            "png": "badge/kindness.png",
+            "webp": "badge/kindness.webp"
+          },
+          "thumb": "badge/thumbs/kindness.png"
+        },
+        {
+          "id": "attendance",
+          "label": "Attendance",
+          "file": {
+            "png": "badge/attendance.png",
+            "webp": "badge/attendance.webp"
+          },
+          "thumb": "badge/thumbs/attendance.png"
+        },
+        {
+          "id": "teamwork",
+          "label": "Teamwork",
+          "file": {
+            "png": "badge/teamwork.png",
+            "webp": "badge/teamwork.webp"
+          },
+          "thumb": "badge/thumbs/teamwork.png"
+        }
+      ]
+    }
+  },
+  "developer_notes": [
+    "Every asset is a 1024x1024 transparent RGBA PNG (plus lossy WebP at quality 85). Stack them directly at (0,0) with zero per-layer CSS offsets.",
+    "All three body styles (chibi, sleek, crest) share the exact same upper arch, integrated face-dome position, eye line, ear anchors, and prop hand anchor. Only the lower envelope height and subtle lower detail differ.",
+    "Nubby mitten arms and stubby rounded feet are built directly into the body layer (so draw_order stays unchanged). The right mitten hand sits at hand_anchor (804, 566) and every prop is positioned to be held directly in that mitten.",
+    "None options use file: null (no empty PNGs to fetch). Skip drawing when file is null.",
+    "Check headwear.hides_hair: when true, skip drawing the hair layer so hair never pokes through hats, hijab, turban/patka, or kufi.",
+    "Style-specific variants exist only for body (chibi/sleek/crest) and body-wrapping outfits (varsity-jacket, sweater-vest, scarf, and cape/scarf back_variants). Look up option.variants[bodyStyle] when present.",
+    "Whenever an outfit option defines back_variants (Hero Cape and Cozy Scarf), draw option.back_variants[bodyStyle] at the outfit_back slot (behind body) and its front asset (option.variants[bodyStyle] or option.file) at the outfit slot (in front of body).",
+    "Anatomy v3: modeled on the approved core Mailmojis (compact rounded-rectangle envelope slightly taller than wide, integrated arched face dome framed by the envelope color, clear V-flap and lower folds, nubby mitten arms, stubby rounded feet, #3B1E14 outlines).",
+    "Outfits and collars start at or below outfit_top_min_y (540), clearing mouth_bottom_y (530) on every style."
+  ]
+}
