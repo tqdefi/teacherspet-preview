@@ -25,16 +25,9 @@ node scripts/sync-website-subjects.mjs
 
 This regenerates `website/assets/subjects-data.js`.
 
-## Configuring the Early Access Waitlist Form
+## Early Access
 
-Open `website/assets/app.js` and set the single constant at the top of the file:
-
-```js
-const WAITLIST_ENDPOINT = "https://formspree.io/f/your-form-id";
-```
-
-- When `WAITLIST_ENDPOINT` is empty (`""`), the form performs client-side validation + honeypot spam protection and displays the warm confirmation state locally without making any network request.
-- When set to a Formspree, Buttondown, or custom JSON endpoint, it sends a `POST` request with `{ email, role, source }` and displays clean success or error feedback.
+Early Access has not opened. The homepage and the Early Access dialogs on every page show a message linking to hello@teacherspet.app. The website does not collect, save, or send signups. Connecting a signup service later requires replacing these messages and updating the privacy page.
 
 ## Local Preview
 

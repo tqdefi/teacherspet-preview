@@ -220,8 +220,8 @@
 
         <div class="grid grid-2">
           <article id="policy-website" class="sticker-card sticker-card--white">
-            <h3>1. Website &amp; Early Access form</h3>
-            <p style="margin:0;"><code>teacherspet.app</code> uses no ad pixels, no third-party font CDNs, and no tracking cookies. Early Access collects only your email and optional role. Unsubscribe or request deletion anytime at <a href="mailto:hello@teacherspet.app">hello@teacherspet.app</a>.</p>
+            <h3>1. Website &amp; Early Access</h3>
+            <p style="margin:0;"><code>teacherspet.app</code> uses no ad pixels, no third-party font CDNs, and no tracking cookies. This website does not collect or save Early Access signups. If you email us to be notified, we receive your email address and the message you choose to send. Ask us to stop emailing you or to delete your information anytime at <a href="mailto:hello@teacherspet.app">hello@teacherspet.app</a>.</p>
           </article>
           <article id="policy-ferpa" class="sticker-card sticker-card--white">
             <h3>2. Designed with FERPA in mind, and mindful of COPPA</h3>
@@ -320,39 +320,15 @@
   <div id="waitlist-modal" class="modal" data-open="false" aria-hidden="true">
     <div class="modal__backdrop" data-close-waitlist></div>
     <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="waitlist-modal-title">
-      <button type="button" class="modal__close" data-close-waitlist aria-label="Close Early Access form">✕</button>
+      <button type="button" class="modal__close" data-close-waitlist aria-label="Close Early Access information">✕</button>
       <p class="eyebrow">Early Access</p>
       <h2 id="waitlist-modal-title" style="font-size:1.8rem;">Give every family more news.</h2>
-      <p class="muted">Join the early access list and be first to try Teacher's Pet when MVP opens.</p>
-      <form class="waitlist-form" data-waitlist-form novalidate>
-        
-  <div class="pioneer-badge" data-pioneer-badge hidden>🏅 Founding Classroom Pioneer (5/5 Explorer Seals)</div>
-  <div class="form-field">
-    <label for="modal-email">Email address</label>
-    <input id="modal-email" name="email" type="email" autocomplete="email" required placeholder="you@school.org" class="form-control" />
-  </div>
-  <div class="form-field">
-    <label for="modal-role">Your role (optional)</label>
-    <select id="modal-role" name="role" class="form-control">
-      <option value="">Choose one (optional)</option>
-      <option value="k5-teacher">K–5 Teacher</option>
-      <option value="68-teacher">6–8 Teacher</option>
-      <option value="912-teacher">9–12 Teacher</option>
-      <option value="sped-ell-support">Special Ed / ELL / Support Specialist</option>
-      <option value="coach-counselor-staff">Coach / Counselor / Campus Staff</option>
-      <option value="admin">School or District Admin</option>
-      <option value="family">Parent or Family</option>
-    </select>
-  </div>
-  <div class="hp-field" aria-hidden="true">
-    <label for="modal-hp">Leave this blank</label>
-    <input id="modal-hp" name="website_url" type="text" tabindex="-1" autocomplete="off" />
-  </div>
-  <button type="submit" class="btn btn--primary btn--lg">Join Early Access</button>
-  <p class="reassurance" style="margin:0;">Free to join. No spam, and we'll never sell your email.</p>
-  <div data-form-status role="status" aria-live="polite" hidden></div>
-
-      </form>
+      
+      <div class="waitlist-form" data-early-access-notice>
+            <div class="pioneer-badge" data-pioneer-badge hidden>🏅 Founding Classroom Pioneer (5/5 Explorer Seals)</div>
+            <p style="margin:0;font-weight:700;">Early Access opens soon — email <a href="mailto:hello@teacherspet.app?subject=Teacher%27s%20Pet%20Early%20Access">hello@teacherspet.app</a> to be notified.</p>
+            <p class="reassurance" style="margin:0;">This website doesn't collect or save signups.</p>
+          </div>
     </div>
   </div>
 

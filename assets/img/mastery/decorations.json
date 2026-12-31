@@ -91,9 +91,10 @@
         "y": 278
       },
       "role": "bar-base-corner",
-      "note": "Align anchor to bottom-left corner of a vertical bar; Blank Page Blob hugs/nibbles a giant upright crayon box.",
+      "note": "Align anchor to bottom-left corner of a vertical bar; Blank Page Blob hugs a rounded kraft-brown cup with rainbow stripes holding loose generic crayons.",
       "png2x": "deco/monster-bar-chomp@2x.png",
-      "webp2x": "deco/monster-bar-chomp@2x.webp"
+      "webp2x": "deco/monster-bar-chomp@2x.webp",
+      "version": "?v=3"
     },
     {
       "id": "mailmoji-peak-flag",
@@ -151,6 +152,26 @@
       "note": "Align anchor to a milestone dot or annotation point on a chart; Science Mailmoji and Fizzle Beaker high-five above a gold medal.",
       "png2x": "deco/mailmoji-monster-highfive@2x.png",
       "webp2x": "deco/mailmoji-monster-highfive@2x.webp"
+    },
+    {
+      "id": "science-corner-cheer",
+      "png": "deco/science-corner-cheer.png",
+      "webp": "deco/science-corner-cheer.webp",
+      "width": 240,
+      "height": 280,
+      "anchorNorm": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchorPx": {
+        "x": 0,
+        "y": 0
+      },
+      "role": "chart-corner-top-left",
+      "note": "Align anchor 4 px inside the top-left corner of the Science chart plot; Science Mailmoji cheers in the open space above the crayon-cup monster and does not touch a bar.",
+      "png2x": "deco/science-corner-cheer@2x.png",
+      "webp2x": "deco/science-corner-cheer@2x.webp",
+      "version": "?v=1"
     }
   ]
 }

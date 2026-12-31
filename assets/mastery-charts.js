@@ -434,7 +434,6 @@
 
       else if (id === "chart-sci") {
         const hp = hatch("hatch-sci");
-        const push = size("mailmoji-bar-push");
         const L = tw("50%") + 12;
         const R = W - 8;
         const panels = W < 490 ? 2 : 1;
@@ -456,7 +455,7 @@
           const chompSize = size("monster-bar-chomp", mobile ? .8 : .85);
           const innerL = panel === 0 ? L + chompSize.w + 10 : L;
           const gw = (R - innerL) / subset.length;
-          let pushBar = null, chompBar = null;
+          let chompBar = null;
           subset.forEach(({ r, i }, k) => {
             const cx = innerL + (k + .5) * gw;
             const bw = Math.min(42, Math.max(20, (gw - 24) / 2));
@@ -468,22 +467,16 @@
               text(xs[j] + bw / 2, Y(v) - 7, v + "%", { fill: j ? DARKRED : DEEP });
               if (i === 0 && j === 0) chompBar = bar;
             });
-            if (i === 1) {
-              // The 2024 Grade 8 Below Basic bar is supported from beneath its base.
-              const barsHere = [...svg.querySelectorAll('rect[fill="url(#hatch-sci)"]')];
-              pushBar = barsHere[barsHere.length - 1];
-            }
             const m = r.name.match(/^(.*?)\s*\((.*)\)$/);
             const starred = i >= 2 ? "*" : "";
             const labelTop = B + 10;
-            // The first panel keeps a clear band below the baseline for the pusher.
             const band = pushBottom(panel);
             text(cx, labelTop + band + F, panels > 1 || gw > tw("Grade 12") ? m[1] : m[1].replace("Grade ", "G"), { axis: true, weight: "800" });
             text(cx, labelTop + band + F * 2 + 5, m[2] + starred, { axis: true });
           });
           if (panel === 0) {
-            decorate("mailmoji-bar-push", pushBar, "bottom");
-            // Keep the crayon-box character beside the first bar, with a clear gap.
+            const corner = el("circle", { cx: L + 2, cy: T + 2, r: .01, fill: "none" }); decorate("science-corner-cheer", corner, "center", mobile ? .9 : W < 850 ? .8 : .7);
+            // Keep the crayon-cup character beside the first bar, with a clear gap.
             const cd = decos["monster-bar-chomp"];
             const clearedLeft = 1 - cd.anchorPx.x / cd.width;
             const cb = chompBar.getBBox();
@@ -494,7 +487,7 @@
           top = B + 10 + pushBottom(panel) + F * 2 + 24;
         }
         function pushBottom(panel) {
-          return panel === 0 ? Math.ceil(push.h * (1 - decos["mailmoji-bar-push"].anchorNorm.y) + 8) : 0;
+          return 0;
         }
         H = top - 6;
       }

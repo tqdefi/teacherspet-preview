@@ -1201,7 +1201,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": "../assets/img/subjects/early-grades-homeroom.webp",
+      "art": "../assets/img/subjects/early-grades-homeroom.webp?v=2",
       "move": "Rainbow Welcome",
       "tier2": "Friendship Star Crown"
     },
