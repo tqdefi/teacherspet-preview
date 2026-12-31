@@ -4030,35 +4030,20 @@ button.subject-tile:hover {
   }
 }
 
-/* Let the chase scene run to the right edge of its section. */
+/* Keep the entire chase scene just inside the right content edge. */
 .mastery-scene--chase {
-  --chase-edge: 20px;
-  width: calc(100% + var(--chase-edge));
-  max-width: none;
-  margin-right: calc(-1 * var(--chase-edge));
-  margin-left: 0;
+  width: calc(100% - 12px);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: 12px;
   border-radius: 0;
   overflow: visible;
 }
-@media (min-width: 640px) {
-  .mastery-scene--chase {
-    --chase-edge: 32px;
-    width: calc(100% + var(--chase-edge));
-    max-width: none;
-  }
-}
-@media (min-width: 768px) {
-  .mastery-scene-layout:has(> .mastery-scene--chase:not([hidden])) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  }
-  .mastery-scene--chase {
-    margin-bottom: 0;
-    margin-top: 0;
-  }
-}
-
-@media (min-width: 1200px) {
-  .mastery-scene--chase {
-    --chase-edge: calc(32px + (100vw - var(--max-w)) / 2);
-  }
+.mastery-scene--chase picture,
+.mastery-scene--chase img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  clip-path: none;
 }

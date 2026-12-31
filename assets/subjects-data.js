@@ -60,7 +60,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": true,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": "../assets/img/subjects/math.webp"
+      "art": "../assets/img/subjects/math.webp?v=2"
     },
     {
       "key": "science_chemistry",
@@ -73,7 +73,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": true,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": "../assets/img/subjects/science-chemistry.webp"
+      "art": "../assets/img/subjects/science-chemistry.webp?v=2"
     },
     {
       "key": "biology",
@@ -125,7 +125,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": true,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": "../assets/img/subjects/english-reading.webp"
+      "art": "../assets/img/subjects/english-reading.webp?v=2"
     },
     {
       "key": "history_social_studies",
