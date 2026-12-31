@@ -15,9 +15,9 @@ Self-contained static site for **Teacher's Pet** (`teacherspet.app`), built dire
 - `/404.html` (`website/404.html`)
 - `/CNAME` (`teacherspet.app`)
 
-## Syncing the 82-Subject Explorer
+## Syncing the 104-Subject Explorer
 
-The interactive 82-subject explorer on `/mailmojis/` is sourced directly from the Expo app's canonical catalog (`src/features/mailmoji/catalog/subjects.ts`):
+The interactive 104-subject explorer on `/mailmojis/` is sourced directly from the Expo app's canonical catalog (`src/features/mailmoji/catalog/subjects.ts`):
 
 ```bash
 node scripts/sync-website-subjects.mjs

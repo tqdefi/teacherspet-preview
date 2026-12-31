@@ -25,7 +25,7 @@
   function reveal(s) {
     if (!banner || !moveText) return;
     const pair = s.isSupport || s.key === "all_around" ? "Spark Prism (Wildcard)|Prismatic Crest" : moves[s.clusterId - 1] || moves[0];
-    const [move, tier] = pair.split("|");
+    const [move, tier] = s.move && s.tier2 ? [s.move, s.tier2] : pair.split("|");
     banner.hidden = false;
     banner.dataset.bounce = "false";
     void banner.offsetWidth;
@@ -44,9 +44,16 @@
     const art = s.art
       ? '<picture><source srcset="' + esc(s.art) + '" type="image/webp" /><img src="' + esc(s.art.replace(/\.webp$/, ".png")) +
         '" alt="' + name + ' Mailmoji" width="512" height="512" loading="lazy" decoding="async" /></picture>'
-      : "";
+      : '<span class="subject-tile__placeholder" role="img" aria-label="' + name + ' Mailmoji, artwork coming soon">✉️<span aria-hidden="true">Art coming soon</span></span>';
     b.innerHTML = '<span class="subject-tile__media">' + art + '</span><span class="subject-tile__title">' + name +
       '</span>';
+    const img = b.querySelector("img");
+    if (img) img.addEventListener("error", () => {
+      const ph = document.createElement("span");
+      ph.className = "subject-tile__placeholder";
+      ph.textContent = "✉️ Art coming soon";
+      img.closest("picture").replaceWith(ph);
+    }, { once: true });
     b.addEventListener("click", () => {
       const result = reveal(s);
       if (result) {
@@ -136,4 +143,35 @@
   });
   renderChips();
   render();
+
+  // Hide the compact mobile back-to-top control whenever it would cover a class tile.
+  const backTop = document.querySelector("[data-back-top]");
+  if (backTop) {
+    const compact = window.matchMedia("(max-width: 480px)");
+    const updateBackTop = () => {
+      let overlap = false;
+      if (compact.matches && backTop.offsetWidth) {
+        const style = getComputedStyle(backTop);
+        const pad = 6;
+        const right = document.documentElement.clientWidth - (parseFloat(style.right) || 0) + pad;
+        const bottom = window.innerHeight - (parseFloat(style.bottom) || 0) + pad;
+        const left = right - backTop.offsetWidth - pad * 2;
+        const top = bottom - backTop.offsetHeight - pad * 2;
+        const g = root.getBoundingClientRect();
+        if (g.bottom > top && g.top < bottom) {
+          overlap = [...root.querySelectorAll(".subject-tile, .subject-chip")].some((t) => {
+            const r = t.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && r.left < right && r.right > left && r.top < bottom && r.bottom > top;
+          });
+        }
+      }
+      backTop.toggleAttribute("data-tile-overlap", overlap);
+    };
+    window.addEventListener("scroll", updateBackTop, { passive: true });
+    window.addEventListener("resize", updateBackTop);
+    compact.addEventListener("change", updateBackTop);
+    new MutationObserver(updateBackTop).observe(root, { childList: true, subtree: true });
+    if (window.ResizeObserver) new ResizeObserver(updateBackTop).observe(root);
+    updateBackTop();
+  }
 })();

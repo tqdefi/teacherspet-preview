@@ -853,7 +853,7 @@ p {
 }
 
 /* ==========================================================================
-   Representation Gallery (§3.3) & 82-Subject Explorer (§3.5)
+   Representation Gallery (§3.3) & 104-Subject Explorer (§3.5)
    ========================================================================== */
 .rep-grid {
   display: grid;
@@ -1024,6 +1024,24 @@ p {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.subject-tile__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.subject-tile__placeholder > span {
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .subject-tile__move {
@@ -3500,4 +3518,42 @@ button.subject-tile:hover {
     transition: none !important;
     transform: none !important;
   }
+}
+
+/* Mobile back-to-top: compact placement and room to scroll tiles clear */
+@media (max-width: 480px) {
+  .back-top-glide {
+    right: calc(6px + env(safe-area-inset-right, 0px));
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    min-width: 44px;
+    min-height: 44px;
+    gap: 4px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+  .back-top-glide picture { display: none; }
+  .back-top-glide:hover { transform: translateY(0); }
+  .back-top-glide[data-visible="false"]:hover { transform: translateY(20px); }
+  .back-top-glide[data-tile-overlap] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+  }
+  #subject-explorer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  #subject-explorer .subject-tile {
+    scroll-margin-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.back-top-glide:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 2px var(--outline);
 }
