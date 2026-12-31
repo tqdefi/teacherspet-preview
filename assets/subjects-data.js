@@ -86,7 +86,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/biology.webp"
     },
     {
       "key": "physics",
@@ -99,7 +99,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/physics.webp"
     },
     {
       "key": "earth_environmental_science",
@@ -112,7 +112,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/earth-environmental-science.webp"
     },
     {
       "key": "english_ela",
@@ -151,7 +151,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/government-civics-economics.webp"
     },
     {
       "key": "special_education",
@@ -177,7 +177,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": true,
       "isFerpaPrivate": true,
-      "art": null
+      "art": "../assets/img/subjects/ell-esl.webp"
     },
     {
       "key": "art_studio",
@@ -203,7 +203,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/ceramics-sculpture.webp"
     },
     {
       "key": "photography",
@@ -216,7 +216,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/photography.webp"
     },
     {
       "key": "graphic_design",
@@ -229,7 +229,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/graphic-design.webp"
     },
     {
       "key": "film_video_production",
@@ -242,7 +242,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/film-video-production.webp"
     },
     {
       "key": "band",
@@ -281,7 +281,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/orchestra-strings.webp"
     },
     {
       "key": "guitar_piano_modern_band",
@@ -294,7 +294,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/guitar-piano-modern-band.webp"
     },
     {
       "key": "music_theory_audio",
@@ -307,7 +307,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/music-theory-audio.webp"
     },
     {
       "key": "theater_drama",
@@ -333,7 +333,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/technical-theater.webp"
     },
     {
       "key": "dance",
@@ -346,7 +346,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/dance.webp"
     },
     {
       "key": "improv_performance",
@@ -359,7 +359,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/improv-performance.webp"
     },
     {
       "key": "robotics",
@@ -372,7 +372,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/robotics.webp"
     },
     {
       "key": "tech_applications",
@@ -385,7 +385,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/tech-applications.webp"
     },
     {
       "key": "computer_science",
@@ -398,7 +398,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/computer-science.webp"
     },
     {
       "key": "cybersecurity",
@@ -411,7 +411,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/cybersecurity.webp"
     },
     {
       "key": "web_app_development",
@@ -424,7 +424,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/web-app-development.webp"
     },
     {
       "key": "game_design",
@@ -437,7 +437,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/game-design.webp"
     },
     {
       "key": "engineering_pltw_cad",
@@ -450,7 +450,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/engineering-pltw-cad.webp"
     },
     {
       "key": "printing_3d_makerspace",
@@ -463,7 +463,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/printing-3d-makerspace.webp"
     },
     {
       "key": "astronomy_space",
@@ -476,7 +476,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/astronomy-space.webp"
     },
     {
       "key": "forensic_science",
@@ -489,7 +489,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/forensic-science.webp"
     },
     {
       "key": "agriculture_ffa",
@@ -502,7 +502,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/agriculture-ffa.webp"
     },
     {
       "key": "veterinary_animal_science",
@@ -515,7 +515,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/veterinary-animal-science.webp"
     },
     {
       "key": "culinary_arts",
@@ -528,7 +528,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/culinary-arts.webp"
     },
     {
       "key": "hospitality_tourism",
@@ -541,7 +541,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/hospitality-tourism.webp"
     },
     {
       "key": "woodshop_carpentry",
@@ -554,7 +554,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/woodshop-carpentry.webp"
     },
     {
       "key": "metalwork_welding",
@@ -567,7 +567,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/metalwork-welding.webp"
     },
     {
       "key": "automotive_engines",
@@ -580,7 +580,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/automotive-engines.webp"
     },
     {
       "key": "aviation_drones",
@@ -593,7 +593,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/aviation-drones.webp"
     },
     {
       "key": "health_science_sports_med",
@@ -606,7 +606,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/health-science-sports-med.webp"
     },
     {
       "key": "business_marketing",
@@ -619,7 +619,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/business-marketing.webp"
     },
     {
       "key": "personal_finance_accounting",
@@ -632,7 +632,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/personal-finance-accounting.webp"
     },
     {
       "key": "law_criminal_justice",
@@ -645,7 +645,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/law-criminal-justice.webp"
     },
     {
       "key": "cosmetology_fashion",
@@ -658,7 +658,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/cosmetology-fashion.webp"
     },
     {
       "key": "early_childhood_teaching",
@@ -671,7 +671,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/early-childhood-teaching.webp"
     },
     {
       "key": "spanish",
@@ -684,7 +684,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/spanish.webp"
     },
     {
       "key": "french",
@@ -697,7 +697,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/french.webp"
     },
     {
       "key": "german",
@@ -710,7 +710,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/german.webp"
     },
     {
       "key": "mandarin_chinese",
@@ -723,7 +723,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/mandarin-chinese.webp"
     },
     {
       "key": "japanese",
@@ -736,7 +736,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/japanese.webp"
     },
     {
       "key": "korean",
@@ -749,7 +749,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/korean.webp"
     },
     {
       "key": "italian",
@@ -762,7 +762,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/italian.webp"
     },
     {
       "key": "arabic",
@@ -775,7 +775,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/arabic.webp"
     },
     {
       "key": "latin_classical",
@@ -788,7 +788,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/latin-classical.webp"
     },
     {
       "key": "asl",
@@ -801,7 +801,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/asl.webp"
     },
     {
       "key": "journalism_newspaper",
@@ -814,7 +814,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/journalism-newspaper.webp"
     },
     {
       "key": "yearbook_publishing",
@@ -827,7 +827,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/yearbook-publishing.webp"
     },
     {
       "key": "broadcast_av",
@@ -840,7 +840,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/broadcast-av.webp"
     },
     {
       "key": "speech_debate",
@@ -853,7 +853,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/speech-debate.webp"
     },
     {
       "key": "creative_writing",
@@ -866,7 +866,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/creative-writing.webp"
     },
     {
       "key": "psychology",
@@ -879,7 +879,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/psychology.webp"
     },
     {
       "key": "sociology",
@@ -892,7 +892,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/sociology.webp"
     },
     {
       "key": "philosophy_ethics",
@@ -905,7 +905,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/philosophy-ethics.webp"
     },
     {
       "key": "mythology_world_lit",
@@ -918,7 +918,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/mythology-world-lit.webp"
     },
     {
       "key": "library_info_science",
@@ -931,7 +931,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/library-info-science.webp"
     },
     {
       "key": "pe_athletics",
@@ -957,7 +957,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/health-wellness.webp"
     },
     {
       "key": "weight_training",
@@ -970,7 +970,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/weight-training.webp"
     },
     {
       "key": "yoga_mindfulness",
@@ -983,7 +983,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/yoga-mindfulness.webp"
     },
     {
       "key": "outdoor_education",
@@ -996,7 +996,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/outdoor-education.webp"
     },
     {
       "key": "drivers_education",
@@ -1009,7 +1009,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/drivers-education.webp"
     },
     {
       "key": "student_council_asb",
@@ -1022,7 +1022,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/student-council-asb.webp"
     },
     {
       "key": "avid_study_skills",
@@ -1035,7 +1035,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/avid-study-skills.webp"
     },
     {
       "key": "jrotc_military_science",
@@ -1048,7 +1048,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/jrotc-military-science.webp"
     },
     {
       "key": "community_service",
@@ -1061,7 +1061,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/community-service.webp"
     },
     {
       "key": "peer_tutoring_mentorship",
@@ -1074,7 +1074,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/peer-tutoring-mentorship.webp"
     },
     {
       "key": "theology_world_religions",
@@ -1087,7 +1087,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/theology-world-religions.webp"
     },
     {
       "key": "classical_rhetoric_logic",
@@ -1100,7 +1100,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/classical-rhetoric-logic.webp"
     },
     {
       "key": "service_mission_studies",
@@ -1113,7 +1113,7 @@ window.TEACHERS_PET_SUBJECTS = {
       "isStar": false,
       "isSupport": false,
       "isFerpaPrivate": false,
-      "art": null
+      "art": "../assets/img/subjects/service-mission-studies.webp"
     }
   ],
   "allAround": {

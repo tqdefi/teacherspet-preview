@@ -260,14 +260,14 @@
           <span data-move-text></span>
         </div>
 
-        <div class="subject-grid" data-subject-grid></div>
+        <div class="subject-grid" id="subject-grid" data-subject-grid></div>
 
         <div class="subject-more" data-subject-more>
-          <button type="button" class="btn btn--secondary subject-more__toggle" data-subject-more-toggle aria-expanded="false" aria-controls="subject-directory">Browse all 82 subjects (72 more)</button>
           <div id="subject-directory" class="subject-directory" data-subject-directory hidden>
-            <p class="subject-directory__label" data-subject-directory-label>72 more subjects</p>
+            <p class="subject-directory__label" data-subject-directory-label>Teaching more than one subject?</p>
             <div class="subject-directory__chips" data-subject-chips-more></div>
           </div>
+          <button type="button" class="btn btn--secondary subject-more__toggle" data-subject-more-toggle aria-expanded="false" aria-controls="subject-grid">Browse all 82 subjects (70 more)</button>
         </div>
 
         <div class="sticker-card sticker-card--white" data-subject-empty hidden style="text-align:center;margin-top:16px;">
@@ -497,6 +497,7 @@
   </div>
 
   <script src="../assets/subjects-data.js" defer></script>
+  <script src="../assets/subjects.js" defer></script>
   <script src="../assets/app.js" defer></script>
   <script>
     (() => {
