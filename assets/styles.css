@@ -4047,3 +4047,57 @@ button.subject-tile:hover {
   object-fit: contain;
   clip-path: none;
 }
+
+/* Full locked Envopals logo in the header and mobile drawer. */
+:root { --nav-h: 128px; }
+.site-header .nav-inner { align-items: center; }
+.site-header nav,
+.site-header .nav-actions { flex-shrink: 0; }
+.brand-lockup--2d { flex: 0 1 auto; min-width: 0; }
+.brand-lockup--2d picture { display: block; min-width: 0; max-width: 100%; }
+.brand-lockup--2d img {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+html { scroll-padding-top: calc(var(--nav-h) + 8px); }
+
+.mobile-drawer__head { gap: 10px; }
+.mobile-drawer__head .menu-toggle { flex-shrink: 0; }
+.mobile-drawer .brand-lockup--2d img { width: 260px; }
+
+@media (max-width: 359px) {
+  .site-header .nav-inner { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .site-header .nav-actions { gap: 6px; }
+  :root { --nav-h: 116px; }
+}
+@media (min-width: 600px) {
+  :root { --nav-h: 160px; }
+  .site-header .brand-lockup--2d img { width: 320px; }
+}
+@media (min-width: 1024px) {
+  :root { --nav-h: 164px; }
+  .site-header .brand-lockup--2d img { width: 280px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding-left: 8px; padding-right: 8px; }
+  .nav-links a[aria-current="page"]::after { left: 8px; right: 8px; }
+}
+@media (min-width: 1200px) {
+  :root { --nav-h: 184px; }
+  .site-header .brand-lockup--2d img { width: 360px; }
+  .nav-links { gap: 4px; }
+  .nav-links a { padding-left: 12px; padding-right: 12px; }
+  .nav-links a[aria-current="page"]::after { left: 12px; right: 12px; }
+}
+
+@media (max-width: 599px) {
+  .site-header .nav-inner {
+    gap: 8px;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .site-header .nav-actions { gap: 6px; }
+  .site-header .btn.nav-cta-mobile { padding-left: 12px; padding-right: 12px; }
+  .site-header .brand-lockup--2d img { width: 250px; }
+}
