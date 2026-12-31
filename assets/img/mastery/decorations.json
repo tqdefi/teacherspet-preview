@@ -1,0 +1,140 @@
+{
+  "decorations": [
+    {
+      "id": "monster-bar-peek",
+      "png": "deco/monster-bar-peek.png",
+      "webp": "deco/monster-bar-peek.webp",
+      "width": 316,
+      "height": 280,
+      "anchorNorm": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "anchorPx": {
+        "x": 158,
+        "y": 157
+      },
+      "role": "bar-top",
+      "note": "Align anchor to top-center edge of a vertical bar; gremlin paws rest on the bar cap."
+    },
+    {
+      "id": "mailmoji-line-climb",
+      "png": "deco/mailmoji-line-climb.png",
+      "webp": "deco/mailmoji-line-climb.webp",
+      "width": 282,
+      "height": 336,
+      "anchorNorm": {
+        "x": 0.52,
+        "y": 0.58
+      },
+      "anchorPx": {
+        "x": 147,
+        "y": 195
+      },
+      "role": "rising-line",
+      "note": "Align anchor to midpoint of an upward-sloping (~45 deg) line segment; line runs bottom-left to top-right."
+    },
+    {
+      "id": "mailmoji-bar-push",
+      "png": "deco/mailmoji-bar-push.png",
+      "webp": "deco/mailmoji-bar-push.webp",
+      "width": 204,
+      "height": 316,
+      "anchorNorm": {
+        "x": 0.5,
+        "y": 0.36
+      },
+      "anchorPx": {
+        "x": 102,
+        "y": 114
+      },
+      "role": "bar-bottom",
+      "note": "Align anchor to bottom-center of a raised bar; Mailmoji mittens push upward against the bar base."
+    },
+    {
+      "id": "mailmoji-pie-ride",
+      "png": "deco/mailmoji-pie-ride.png",
+      "webp": "deco/mailmoji-pie-ride.webp",
+      "width": 262,
+      "height": 316,
+      "anchorNorm": {
+        "x": 0.52,
+        "y": 0.76
+      },
+      "anchorPx": {
+        "x": 136,
+        "y": 240
+      },
+      "role": "pie-slice",
+      "note": "Align anchor to top-center of a pie-chart wedge; Mailmoji surfs the slice holding a blank flag."
+    },
+    {
+      "id": "monster-bar-chomp",
+      "png": "deco/monster-bar-chomp.png",
+      "webp": "deco/monster-bar-chomp.webp",
+      "width": 267,
+      "height": 316,
+      "anchorNorm": {
+        "x": 0.58,
+        "y": 0.88
+      },
+      "anchorPx": {
+        "x": 155,
+        "y": 278
+      },
+      "role": "bar-base-corner",
+      "note": "Align anchor to bottom-left corner of a vertical bar; Blank Page Blob hugs/nibbles the bar side."
+    },
+    {
+      "id": "mailmoji-peak-flag",
+      "png": "deco/mailmoji-peak-flag.png",
+      "webp": "deco/mailmoji-peak-flag.webp",
+      "width": 236,
+      "height": 316,
+      "anchorNorm": {
+        "x": 0.5,
+        "y": 0.88
+      },
+      "anchorPx": {
+        "x": 118,
+        "y": 278
+      },
+      "role": "line-peak",
+      "note": "Align anchor to the peak data point of a line chart; Mailmoji stands on the peak mound planting a flag."
+    },
+    {
+      "id": "monster-grid-tangle",
+      "png": "deco/monster-grid-tangle.png",
+      "webp": "deco/monster-grid-tangle.webp",
+      "width": 274,
+      "height": 296,
+      "anchorNorm": {
+        "x": 0.5,
+        "y": 0.56
+      },
+      "anchorPx": {
+        "x": 137,
+        "y": 166
+      },
+      "role": "grid-intersection",
+      "note": "Align anchor to a chart gridline intersection; crosshatch lines align vertically & horizontally."
+    },
+    {
+      "id": "mailmoji-monster-highfive",
+      "png": "deco/mailmoji-monster-highfive.png",
+      "webp": "deco/mailmoji-monster-highfive.webp",
+      "width": 356,
+      "height": 272,
+      "anchorNorm": {
+        "x": 0.53,
+        "y": 0.9
+      },
+      "anchorPx": {
+        "x": 189,
+        "y": 245
+      },
+      "role": "milestone-dot",
+      "note": "Align anchor to a milestone dot or annotation point on a chart; Mailmoji and Fizzle Beaker high-five above it."
+    }
+  ]
+}
