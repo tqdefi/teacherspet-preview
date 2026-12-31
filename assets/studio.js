@@ -190,7 +190,7 @@
     const describeMailmoji = () => {
       const styleObj = styles.find((s) => s.id === state.style) || styles[0];
       const parts = [
-        styleObj.label + " Mailmoji",
+        styleObj.label + " Envopal",
         getOpt("body").label + " envelope",
         getOpt("dome").label + " face",
         getOpt("eyes").label + " eyes",
@@ -304,7 +304,7 @@
         type: "button",
         className: "studio-mini-btn",
         "data-studio-randomize": "",
-        "aria-label": "Randomize Mailmoji",
+        "aria-label": "Randomize Envopal",
         onClick: randomize,
         text: "🎲 Randomize",
       });
@@ -312,7 +312,7 @@
         type: "button",
         className: "studio-mini-btn",
         "data-studio-reset": "",
-        "aria-label": "Reset Mailmoji to defaults",
+        "aria-label": "Reset Envopal to defaults",
         onClick: reset,
         text: "↺ Reset",
       });
@@ -325,7 +325,7 @@
         className: "studio-stage",
         "data-studio-stage": mode,
         role: "img",
-        "aria-label": "Live Mailmoji preview",
+        "aria-label": "Live Envopal preview",
         onContextmenu: (ev) => ev.preventDefault(),
       });
       const canvas = el("div", { className: "studio-stage__canvas" });
@@ -523,7 +523,7 @@
             { className: "studio-finish", "data-studio-finish": "" },
             el("p", {
               className: "studio-finish__text",
-              text: "Your Mailmoji is ready! Join Early Access to bring it to life in the app.",
+              text: "Your Envopal is ready! Join Early Access to bring it to life in the app.",
             }),
             el("a", {
               href: "/teacherspet-preview/#early-access",

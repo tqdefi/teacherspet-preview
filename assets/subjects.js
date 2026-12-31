@@ -43,8 +43,8 @@
     const name = esc(s.name);
     const art = s.art
       ? '<picture><source srcset="' + esc(s.art) + '" type="image/webp" /><img src="' + esc(s.art.replace(/\.webp(?=$|\?)/, ".png")) +
-        '" alt="' + name + ' Mailmoji" width="512" height="512" loading="lazy" decoding="async" /></picture>'
-      : '<span class="subject-tile__placeholder" role="img" aria-label="' + name + ' Mailmoji, artwork coming soon">✉️<span aria-hidden="true">Art coming soon</span></span>';
+        '" alt="' + name + ' Envopal" width="512" height="512" loading="lazy" decoding="async" /></picture>'
+      : '<span class="subject-tile__placeholder" role="img" aria-label="' + name + ' Envopal, artwork coming soon">✉️<span aria-hidden="true">Art coming soon</span></span>';
     b.innerHTML = '<span class="subject-tile__media">' + art + '</span><span class="subject-tile__title">' + name +
       '</span>';
     const img = b.querySelector("img");

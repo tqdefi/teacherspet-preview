@@ -8,7 +8,7 @@ Self-contained static site for **Teacher's Pet** (`teacherspet.app`), built dire
 
 ### Routes
 - `/` (`website/index.html`)
-- `/mailmojis/` (`website/mailmojis/index.html`)
+- `/envopals/` (`website/envopals/index.html`)
 - `/loop/` (`website/loop/index.html`)
 - `/roadmap/` (`website/roadmap/index.html`)
 - `/privacy/` (`website/privacy/index.html`)
@@ -17,7 +17,7 @@ Self-contained static site for **Teacher's Pet** (`teacherspet.app`), built dire
 
 ## Syncing the 104-Subject Explorer
 
-The interactive 104-subject explorer on `/mailmojis/` is sourced directly from the Expo app's canonical catalog (`src/features/mailmoji/catalog/subjects.ts`):
+The interactive 104-subject explorer on `/envopals/` is sourced directly from the Expo app's canonical catalog (`src/features/mailmoji/catalog/subjects.ts`):
 
 ```bash
 node scripts/sync-website-subjects.mjs
