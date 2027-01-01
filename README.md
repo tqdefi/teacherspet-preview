@@ -1,6 +1,6 @@
-# teacherspet.app Static Website
+# envopals.com Static Website
 
-Self-contained static site for **Teacher's Pet** (`teacherspet.app`), built directly from Luna's LOCKED v2 spec (`docs/website-teacherspet-app-ux.md`).
+Self-contained static site for **Envopals** (`envopals.com`), built directly from Luna's LOCKED v2 spec (`docs/website-envopals-com-ux.md`).
 
 ## Deployable Output Folder
 
@@ -13,7 +13,7 @@ Self-contained static site for **Teacher's Pet** (`teacherspet.app`), built dire
 - `/roadmap/` (`website/roadmap/index.html`)
 - `/privacy/` (`website/privacy/index.html`)
 - `/404.html` (`website/404.html`)
-- `/CNAME` (`teacherspet.app`)
+- `/CNAME` (`envopals.com`)
 
 ## Syncing the 104-Subject Explorer
 
@@ -27,7 +27,7 @@ This regenerates `website/assets/subjects-data.js`.
 
 ## Early Access
 
-Early Access has not opened. The homepage and the Early Access dialogs on every page show a message linking to hello@teacherspet.app. The website does not collect, save, or send signups. Connecting a signup service later requires replacing these messages and updating the privacy page.
+Early Access has not opened. The homepage and the Early Access dialogs on every page show a message linking to hello@envopals.com. The website does not collect, save, or send signups. Connecting a signup service later requires replacing these messages and updating the privacy page.
 
 ## Local Preview
 

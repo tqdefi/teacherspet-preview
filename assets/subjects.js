@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const root = document.querySelector("#subject-explorer");
-  const data = window.TEACHERS_PET_SUBJECTS;
+  const data = window.ENVOPALS_SUBJECTS;
   if (!root || !data) return;
   const q = (sel) => root.querySelector(sel);
   const moves = (root.dataset.moves || "").split(";");

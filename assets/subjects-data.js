@@ -1,5 +1,5 @@
 /* Auto-generated from src/features/mailmoji/catalog/subjects.ts by scripts/sync-website-subjects.mjs */
-window.TEACHERS_PET_SUBJECTS = {
+window.ENVOPALS_SUBJECTS = {
   "generatedFrom": "src/features/mailmoji/catalog/subjects.ts",
   "count": 104,
   "filterGroups": [
