@@ -20,6 +20,56 @@
   <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="./assets/styles.css?v=full-logo" />
+  <style>
+/* Homepage copy layout */
+body[data-page="home"] #hero-heading { font-size: clamp(2.15rem, 4vw, 3.25rem); margin-top: 18px; }
+body[data-page="home"] .home-how { padding-top: 48px; padding-bottom: 48px; }
+body[data-page="home"] .home-how h3 { margin-bottom: 10px; }
+body[data-page="home"] .home-xp { margin-top: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+body[data-page="home"] .home-xp .xp-bar { width: min(100%, 480px); }
+body[data-page="home"] .home-xp-note { margin: 6px 0 0; font-size: 0.85rem; color: var(--plum); }
+body[data-page="home"] .home-email-btn { align-self: center; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+@media (min-width: 640px) {
+  body[data-page="home"] .privacy-card-grid > article,
+  body[data-page="home"] .privacy-card-grid > :last-child,
+  body[data-page="home"] .privacy-card-grid > :nth-child(4) {
+    grid-column: auto;
+    width: auto;
+    justify-self: stretch;
+  }
+}
+
+body[data-page="home"] .page-title-wordmark--home { max-width: 340px; }
+body[data-page="home"] #hero-heading { font-size: clamp(2rem, 3.3vw, 2.85rem); }
+body[data-page="home"] .home-hero-break { display: none; }
+@media (min-width: 640px) {
+  body[data-page="home"] .privacy-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  body[data-page="home"] .privacy-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  body[data-page="home"] .page-title-wordmark--home { max-width: 270px; }
+  body[data-page="home"] .home-how { padding-top: 36px; padding-bottom: 36px; }
+  body[data-page="home"] .home-how .workflow-steps { gap: 12px; }
+  body[data-page="home"] .home-how .workflow-steps > li {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    text-align: left;
+    padding: 14px;
+  }
+  body[data-page="home"] .home-how .workflow-steps__art {
+    grid-row: 1 / span 2;
+    height: 88px;
+    margin: 0;
+  }
+  body[data-page="home"] .home-how .workflow-steps__art img { width: 82px; height: 88px; }
+  body[data-page="home"] .home-how h3 { align-self: end; margin-bottom: 4px; font-size: 1.2rem; }
+  body[data-page="home"] .home-how li > p { align-self: start; }
+}
+  </style>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -81,7 +131,6 @@
   </div>
 
   <main id="main-content">
-
     <section class="band band--lavender band--peek" aria-labelledby="hero-heading">
       <div class="edge-peeker edge-peeker--left" aria-hidden="true">
         <picture>
@@ -101,24 +150,20 @@
             <span class="badge badge--mvp"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="M5 8.2L7.1 10.3L11.2 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Shipping in MVP</span>
             <span class="hero-eyebrow-text">Voice-first parent communication for K–12 teachers</span>
           </div>
-          <h1 id="hero-heading" class="hero-title-outlined">
-            <picture class="page-title-wordmark page-title-wordmark--home">
+          <picture class="page-title-wordmark page-title-wordmark--home">
               <source srcset="./assets/img/brand/home-title-wordmark.webp" type="image/webp" />
               <img src="./assets/img/brand/home-title-wordmark.png" alt="Illustrated Level Up Every Message title with Envopals in knight, pencil, wizard, and protractor gear facing a startled notebook monster and a small red blob" width="1100" height="602" decoding="async" />
             </picture>
-            <span class="sr-only">Level Up Every Message.</span>
-          </h1>
-          <p class="lead"><strong>Built for teachers with no laptop open and no time to type mid-class.</strong> Catch the moment in a 10-second voice note between bells, before it slips away by prep period. Then clear a quick batch queue in your free period and send news home — designed to give back hours every week.</p>
+          <h1 id="hero-heading" class="hero-title-outlined">Catch it between bells.<br class="home-hero-break"> Send it home by lunch.</h1>
+          <p class="lead">Envopals turns a 10-second voice note into a message home. Record it during class, review it in your free period, and send it when you're ready.</p>
           <ul class="proof-chips" aria-label="Core highlights">
             <li>⏱ 10-second eyes-free capture</li>
-            <li>🗂 Calm prep-period batch review</li>
-            <li>🔒 100% on-device · audio auto-deletes</li>
+            <li>🗂 Calm free-period review</li>
+            <li>🔒 Stays on your phone</li>
           </ul>
           <div class="btn-row">
             <a href="#early-access" class="btn btn--primary btn--lg" data-open-waitlist>Join Early Access</a>
-            <a href="#try-note" class="btn btn--secondary btn--lg">Send one test note ↓</a>
           </div>
-          <p class="reassurance">Early Access opens soon. No spam, and we'll never sell your email.</p>
         </div>
 
         <figure class="hero-illustration-card">
@@ -132,20 +177,47 @@
 
     <div class="scroll-sentinel" data-scroll-sentinel aria-hidden="true"></div>
 
+    <!-- How it works -->
+    <section id="how-it-works" class="band band--butter home-how" aria-labelledby="home-how-heading">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <h2 id="home-how-heading">How it works</h2>
+        </div>
+        <ol class="workflow-steps">
+          <li class="sticker-card sticker-card--white">
+            <picture class="workflow-steps__art">
+              <source srcset="./assets/img/loop/step-1-capture.webp?v=2" type="image/webp" />
+              <img src="./assets/img/loop/step-1-capture.png?v=2" alt="" width="512" height="512" loading="lazy" decoding="async" />
+            </picture>
+            <h3>1. Capture</h3>
+            <p class="muted" style="margin:0;">Tap the back of your phone and say what you saw. No laptop and no typing.</p>
+          </li>
+          <li class="sticker-card sticker-card--white">
+            <picture class="workflow-steps__art">
+              <source srcset="./assets/img/loop/step-2-review.webp" type="image/webp" />
+              <img src="./assets/img/loop/step-2-review.png" alt="" width="512" height="512" loading="lazy" decoding="async" />
+            </picture>
+            <h3>2. Review</h3>
+            <p class="muted" style="margin:0;">In your free period, play back each note and check the transcript.</p>
+          </li>
+          <li class="sticker-card sticker-card--white">
+            <picture class="workflow-steps__art">
+              <source srcset="./assets/img/loop/step-3-send.webp" type="image/webp" />
+              <img src="./assets/img/loop/step-3-send.png" alt="" width="512" height="512" loading="lazy" decoding="async" />
+            </picture>
+            <h3>3. Send</h3>
+            <p class="muted" style="margin:0;">Share it through your own Messages or Mail. Nothing leaves your phone until you send it.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
     <!-- Interactive "Send One News Note" Mini-Simulator -->
     <section id="try-note" class="band band--paper" aria-labelledby="sim-heading">
       <div class="container">
         <div class="section-head section-head--center">
-          <span class="eyebrow">Try the Spark</span>
-          <h2 id="sim-heading">Level up your communication (literally) in as little as ten seconds.</h2>
-          <div class="xp-bar" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-labelledby="xp-bar-label">
-            <div class="xp-bar__track">
-              <div class="xp-bar__fill" style="width: 67%;"></div>
-            </div>
-            <p class="xp-bar__label" id="xp-bar-label"><span aria-hidden="true">★</span> 67/100 experience gained</p>
-          </div>
-          <p>Pick a real classroom moment and tap <strong>Send Home</strong> to watch the winged courier deliver it.</p>
+          <h2 id="sim-heading">Try it: send a win home.</h2>
+          <p>Pick a classroom moment and tap <strong>Send Home</strong>.</p>
         </div>
 
         <div class="sim-card" data-sim data-sent="false">
@@ -192,6 +264,45 @@
             <span class="muted" data-sim-live aria-live="polite">Tap Send Home to launch the winged courier.</span>
           </div>
         </div>
+        <div class="home-xp">
+        <div class="xp-bar" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100" aria-labelledby="xp-bar-label">
+            <div class="xp-bar__track">
+              <div class="xp-bar__fill" style="width: 67%;"></div>
+            </div>
+            <p class="xp-bar__label" id="xp-bar-label"><span aria-hidden="true">★</span> 67/100 experience gained</p>
+          </div>
+        <p class="home-xp-note">Yes, you level up too.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-first & FERPA Privacy Strip -->
+    <section class="band band--mint" aria-labelledby="privacy-strip-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="privacy-strip-heading">Your students' stories stay on your phone.</h2>
+          <p class="lead">Envopals was built to store everything on your phone from day one, with FERPA in mind.</p>
+        </div>
+
+        <div class="grid privacy-card-grid">
+          <article class="sticker-card sticker-card--white">
+            <h3>🔒 Stays on your phone.</h3>
+            <p class="muted" style="margin:0;">Notes, rosters and recordings are saved on your device. There's no student cloud database.</p>
+          </article>
+          <article class="sticker-card sticker-card--white">
+            <h3>🗑️ Audio deletes itself.</h3>
+            <p class="muted" style="margin:0;">Once you mark a note as sent, its recording is gone.</p>
+          </article>
+          <article class="sticker-card sticker-card--white">
+            <h3>✋ You choose what leaves.</h3>
+            <p class="muted" style="margin:0;">Nothing goes out unless you send it yourself.</p>
+          </article>
+          <article class="sticker-card sticker-card--white">
+            <h3>🛡️ No ads, and no selling data. Ever.</h3>
+          </article>
+        </div>
+
+        <p style="margin-top:24px;"><a href="/teacherspet-preview/privacy/" style="font-weight:800;">Read our plain-English privacy promise →</a></p>
       </div>
     </section>
 
@@ -220,52 +331,20 @@
         <div>
           <span class="eyebrow">Every Kind of Update</span>
           <h2 id="quiet-heading">Every moment can make it home.</h2>
-          <p>It's easier than ever to share all kinds of updates with parents and teachers alike. A quick voice note can capture the moment as it happens — not just a grade, but the everyday interactions that show how a student is really doing.</p>
-          <p>That includes the quiet wins and the harder days: positive behavior worth celebrating, and behavior concerns a family should hear about while there is still time to help. You decide what gets sent, and families hear the fuller story.</p>
+          <p>Families usually hear about grades. Envopals helps you share the rest: the quiet wins, and the harder days while there's still time to help.</p>
 
           <blockquote class="quote-sticker">
             <span class="quote-sticker__label">Example note</span>
-            <p style="margin-bottom:8px;"><em>"Just wanted you to know: Ava welcomed a new classmate at lunch and made sure they had someone to sit with. Kind, thoughtful, and appreciated."</em></p>
-            <footer class="muted">— From Ava's teacher</footer>
+            <p style="margin-bottom:0;"><em>"Ava welcomed a new classmate at lunch and made sure they had someone to sit with."</em></p>
+          </blockquote>
+
+          <blockquote class="quote-sticker">
+            <span class="quote-sticker__label">Example note</span>
+            <p style="margin-bottom:0;"><em>"Jordan had a rough afternoon today. I'd love to talk about how we can support him together."</em></p>
           </blockquote>
 
           <p><a href="/teacherspet-preview/loop/#quiet-wins" style="font-weight:800;">See how quiet wins are celebrated →</a></p>
         </div>
-      </div>
-    </section>
-
-    <!-- Local-first & FERPA Privacy Strip -->
-    <section class="band band--mint" aria-labelledby="privacy-strip-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="privacy-strip-heading">Your students' stories stay on your phone.</h2>
-          <p class="lead">Built local-first from day one, designed with FERPA in mind.</p>
-        </div>
-
-        <div class="grid privacy-card-grid">
-          <article class="sticker-card sticker-card--white">
-            <h3>🔒 Stays on your phone</h3>
-            <p class="muted" style="margin:0;">Notes, rosters, and recordings are saved privately on your phone. No student cloud database.</p>
-          </article>
-          <article class="sticker-card sticker-card--white">
-            <h3>🗑️ Audio auto-deletes</h3>
-            <p class="muted" style="margin:0;">Once a note is marked sent, its recording is deleted automatically.</p>
-          </article>
-          <article class="sticker-card sticker-card--white">
-            <h3>✋ You choose what leaves</h3>
-            <p class="muted" style="margin:0;">Nothing sends unless you hand it off through your own Messages or Mail.</p>
-          </article>
-          <article class="sticker-card sticker-card--white">
-            <h3>🛡️ No ads. No brokering.</h3>
-            <p class="muted" style="margin:0;">We don't sell data, and we don't show ads. Ever.</p>
-          </article>
-          <article class="sticker-card sticker-card--white">
-            <h3>👆 Distraction-free voice activation</h3>
-            <p class="muted" style="margin:0;">Back Tap or Quick Tap starts a voice note, so your focus stays on classroom management and learning.</p>
-          </article>
-        </div>
-
-        <p style="margin-top:24px;"><a href="/teacherspet-preview/privacy/" style="font-weight:800;">Read our plain-English privacy promise →</a></p>
       </div>
     </section>
 
@@ -275,9 +354,8 @@
         <article class="founder-note">
           <span class="founder-note__stamp">✉ From the classroom</span>
           <h2 id="founder-heading" style="font-size:1.8rem;">Built by a teacher, for teachers.</h2>
-          <p>I'm Taylor. I've spent 12 years in K–12 classrooms. I've also spent two years working in digital transformation away from the classroom. That brief time away helped me see how new technology could give teachers some of their time back and the opportunity Envopals could bring to schools and their communities alike. I came up with it after spending most of my free period trying to remember the notes I wanted to send home.</p>
-          <p>Then came the slow part: finding each student in the school's student database, copying their guardian's contact information, and typing out the email. I wanted a way to catch those notes between bells and get them home without losing the rest of my planning time — while keeping students' information safe and secure.</p>
-          <p>I can’t wait to see how Envopals will serve both you and your educational community!</p>
+          <p>I used to spend most of my free period trying to remember the notes I meant to send home. Then I had to look up each student, copy their guardian's contact info, and type out every email.</p>
+          <p>I'm Taylor. I've taught K–12 for 12 years and spent two years in digital transformation. Envopals is the tool I wished I had: catch the moment between bells, get it home fast, and keep students' information safe.</p>
           <p class="founder-sig">— Taylor</p>
         </article>
 
@@ -305,16 +383,16 @@
       <div class="container split-feature">
         <div>
           <span class="eyebrow">Early Access</span>
-          <h2 id="final-cta-heading">Give every family more news.</h2>
+          <h2 id="final-cta-heading">Be a Founding Classroom.</h2>
           
-          <p class="muted">Questions? <a href="mailto:hello@teacherspet.app">Email us at hello@teacherspet.app</a></p>
+          <p>Early Access opens soon. Email us to save your spot and help shape what we build.</p>
         </div>
 
         <div class="sticker-card sticker-card--white">
           <div class="waitlist-form" data-early-access-notice>
             <div class="pioneer-badge" data-pioneer-badge hidden>🏅 Founding Classroom Pioneer (5/5 Explorer Seals)</div>
-            <p style="margin:0;font-weight:700;">Early Access opens soon — email <a href="mailto:hello@teacherspet.app?subject=Teacher%27s%20Pet%20Early%20Access">hello@teacherspet.app</a> to be notified.</p>
-            <p class="reassurance" style="margin:0;">This website doesn't collect or save signups.</p>
+            <a href="mailto:hello@teacherspet.app?subject=Teacher%27s%20Pet%20Early%20Access" class="btn btn--primary btn--lg home-email-btn">Email hello@teacherspet.app</a>
+            <p class="reassurance" style="margin:0;">This site doesn't collect signups.</p>
           </div>
         </div>
       </div>
